@@ -1,6 +1,7 @@
 package com.example.battlebots.service
 
 import com.example.battlebots.repository.UsuarioRepository
+import org.springframework.security.core.userdetails.User
 import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.security.core.userdetails.UserDetailsService
 import org.springframework.security.core.userdetails.UsernameNotFoundException
@@ -20,9 +21,9 @@ class UserDetailsServiceImpl(
 
         // CORREÇÃO: Retorna o objeto imutável do Spring Security 'User'.
         // Isso interrompe o "Dirty Checking" do Hibernate e impede a corrupção da senha.
-        return org.springframework.security.core.userdetails.User(
+        return User(
             usuario.email,
-            usuario.senha, // Senha hasheada
+            usuario.senha, // Senha hash
             usuario.authorities
         )
     }
